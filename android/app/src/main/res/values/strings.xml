@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Nukky</string>
+    <string name="nukky_accessibility_description">Nukky AI Assistant needs accessibility access to read screen content and perform gestures for automation tasks.</string>
+</resources>
+

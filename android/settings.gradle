@@ -1,0 +1,18 @@
+pluginManagement { includeBuild("../node_modules/@react-native/gradle-plugin") }
+plugins { 
+    id("com.facebook.react.settings")
+}
+extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autolinkLibrariesFromCommand() }
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+        google()
+        mavenCentral()
+        // Shizuku SDK repository
+        maven { url 'https://jitpack.io' }
+    }
+}
+rootProject.name = 'com.nukky.mobile'
+include ':app'
+includeBuild('../node_modules/@react-native/gradle-plugin')
+

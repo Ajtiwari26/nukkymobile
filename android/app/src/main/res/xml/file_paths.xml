@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Access /sdcard/ (screenshots, recordings) -->
+    <external-path name="external" path="." />
+    <!-- Access app cache dir -->
+    <cache-path name="cache" path="." />
+    <!-- Access app files dir -->
+    <files-path name="internal" path="." />
+    <!-- Access /data/local/tmp/ -->
+    <root-path name="root" path="." />
+</paths>

@@ -1,0 +1,181 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.BIND_VOICE_INTERACTION" tools:ignore="ProtectedPermissions" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    
+    <!-- Required to query packages installed on the device on Android 11+ -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    
+    <!-- NuKky Explicit Permissions (will be auto-granted via ADB) -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions"/>
+    <uses-permission android:name="android.permission.DUMP" tools:ignore="ProtectedPermissions"/>
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions"/>
+    <uses-permission android:name="android.permission.CHANGE_CONFIGURATION" tools:ignore="ProtectedPermissions"/>
+    
+    <!-- Required for Tile Toggle & Hardware Control via Guider -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.ACTION_MANAGE_OVERLAY_PERMISSION" />
+    
+    <!-- Storage: read screenshots & media taken by the agent -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+    
+    <!-- VPN requirement -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPT" />
+
+    <application
+      android:name=".MainApplication"
+      android:label="@string/app_name"
+      android:icon="@mipmap/ic_launcher"
+      android:roundIcon="@mipmap/ic_launcher_round"
+      android:allowBackup="false"
+      android:theme="@style/AppTheme"
+      android:usesCleartextTraffic="true"
+      android:networkSecurityConfig="@xml/network_security_config"
+      android:requestLegacyExternalStorage="true"
+      android:largeHeap="true"
+      android:supportsRtl="true">
+
+      <!-- Required for LiteRT-LM GPU backend (OpenCL acceleration) -->
+      <uses-native-library android:name="libvndksupport.so" android:required="false"/>
+      <uses-native-library android:name="libOpenCL.so" android:required="false"/>
+
+      <!-- Nukky Voice Assistant (Tier 1a) -->
+      <service
+          android:name=".voice.NukkyVoiceInteractionService"
+          android:label="Nukky Assistant"
+          android:permission="android.permission.BIND_VOICE_INTERACTION"
+          android:exported="true">
+          <meta-data
+              android:name="android.voice_interaction"
+              android:resource="@xml/voice_interaction_service" />
+          <intent-filter>
+              <action android:name="android.service.voice.VoiceInteractionService" />
+          </intent-filter>
+      </service>
+
+      <service
+          android:name=".voice.NukkyVoiceInteractionSessionService"
+          android:permission="android.permission.BIND_VOICE_INTERACTION"
+          android:exported="true" />
+
+      <activity
+        android:name=".MainActivity"
+        android:label="@string/app_name"
+        android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+        android:launchMode="singleTask"
+        android:windowSoftInputMode="adjustResize"
+        android:exported="true">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+            <!-- Allow Nukky to be the default home launcher if desired -->
+            <category android:name="android.intent.category.HOME" />
+            <category android:name="android.intent.category.DEFAULT" />
+        </intent-filter>
+      </activity>
+
+      <!-- Nukky Accessibility Service (Layer 2) -->
+      <service
+          android:name=".accessibility.NukkyAccessibilityService"
+          android:label="Nukky Assistant"
+          android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+          android:exported="true">
+          <intent-filter>
+              <action android:name="android.accessibilityservice.AccessibilityService" />
+          </intent-filter>
+          <meta-data
+              android:name="android.accessibilityservice"
+              android:resource="@xml/accessibility_service_config" />
+      </service>
+
+      <!-- Ghost Overlay Service -->
+      <service
+          android:name=".overlay.GhostOverlayService"
+          android:exported="false"
+          android:foregroundServiceType="specialUse">
+          <property
+              android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+              android:value="floating_overlay_assistant" />
+      </service>
+
+      <!-- FileProvider for secure media sharing with gallery/player -->
+      <provider
+          android:name="androidx.core.content.FileProvider"
+          android:authorities="com.nukky.mobile.fileprovider"
+          android:exported="false"
+          android:grantUriPermissions="true">
+          <meta-data
+              android:name="android.support.FILE_PROVIDER_PATHS"
+              android:resource="@xml/file_paths" />
+      </provider>
+      
+      <!-- Notification Listener Service (Layer 1.7) -->
+      <service android:name=".notifications.NukkyNotificationListener"
+               android:label="Nukky Notification AI"
+               android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+               android:exported="true">
+          <intent-filter>
+              <action android:name="android.service.notification.NotificationListenerService" />
+          </intent-filter>
+      </service>
+      
+      <!-- VPN Service (Layer 1.8) -->
+      <service android:name=".vpn.NukkyVpnService"
+               android:permission="android.permission.BIND_VPN_SERVICE"
+               android:exported="true">
+          <intent-filter>
+              <action android:name="android.net.VpnService" />
+          </intent-filter>
+      </service>
+      
+      <!-- Device Admin Receiver (Layer 3) -->
+      <receiver android:name=".admin.NukkyDeviceAdmin"
+                android:label="Nukky Device Owner"
+                android:description="@string/app_name"
+                android:permission="android.permission.BIND_DEVICE_ADMIN"
+                android:exported="true">
+          <meta-data android:name="android.app.device_admin"
+                     android:resource="@xml/device_admin_receiver" />
+          <intent-filter>
+              <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+              <action android:name="android.app.action.PROFILE_PROVISIONING_COMPLETE" />
+          </intent-filter>
+      </receiver>
+      
+      <!-- Quick Settings Tile (Layer 2.5) -->
+      <service android:name=".tiles.NukkyControlTile"
+               android:label="Nukky Master Control"
+               android:icon="@mipmap/ic_launcher"
+               android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+               android:exported="true">
+          <intent-filter>
+              <action android:name="android.service.quicksettings.action.QS_TILE" />
+          </intent-filter>
+      </service>
+
+      <!-- Local LLM Daemon Service -->
+      <service android:name=".server.ServerLifecycleService"
+               android:exported="false"
+               android:foregroundServiceType="dataSync" />
+
+    </application>
+</manifest>

@@ -1,0 +1,190 @@
+{
+  "blueprint": {
+    "routes": {
+      "activities": [
+        {
+          "name": ".MainActivity",
+          "deepLinks": []
+        }
+      ]
+    },
+    "ui_dictionary": {
+      "bottom_navigation_tabs": [
+        {
+          "id": "tab-chat",
+          "type": "Tab",
+          "text": "Chat",
+          "clickable": true,
+          "inferredAction": "Go to Dashboard / Chat screen (default screen)"
+        },
+        {
+          "id": "tab-tools",
+          "type": "Tab",
+          "text": "Tools",
+          "clickable": true,
+          "inferredAction": "Go to Tools screen (Quick Tools + Deep App DNA section)"
+        },
+        {
+          "id": "tab-health",
+          "type": "Tab",
+          "text": "Health",
+          "clickable": true,
+          "inferredAction": "Go to Device DNA / Node Health / Privilege Manager"
+        },
+        {
+          "id": "tab-models",
+          "type": "Tab",
+          "text": "Models",
+          "clickable": true,
+          "inferredAction": "Go to Local Model Settings (Server Config)"
+        },
+        {
+          "id": "tab-settings",
+          "type": "Tab",
+          "text": "Setup",
+          "clickable": true,
+          "inferredAction": "Go to Groq API / Swarm Load Balancer settings"
+        }
+      ],
+      "chat_screen": [
+        {
+          "id": "btn-toggle-agent",
+          "type": "Button",
+          "text": "AGENT / CHAT",
+          "clickable": true,
+          "inferredAction": "Toggles between CHAT mode and AGENT mode"
+        },
+        {
+          "id": "input-chat-query",
+          "type": "EditText",
+          "text": "Talk with Nukky...",
+          "clickable": true,
+          "inferredAction": "Input text area for sending messages to the LLM or Agent"
+        },
+        {
+          "id": "btn-send-message",
+          "type": "Button",
+          "text": "Send",
+          "clickable": true,
+          "inferredAction": "Sends the text message in the chat input"
+        },
+        {
+          "id": "btn-clear-chat",
+          "type": "Button",
+          "text": "Clear Chat",
+          "clickable": true,
+          "safetyRating": "caution",
+          "inferredAction": "Wipes the current chat history completely"
+        }
+      ],
+      "tools_screen": [
+        {
+          "id": "capture_screen_btn",
+          "type": "Button",
+          "text": "Capture Screen",
+          "clickable": true,
+          "inferredAction": "Snapshots the current UI accessibility node tree"
+        },
+        {
+          "id": "show_ghost_btn",
+          "type": "Button",
+          "text": "Show Ghost Bubble",
+          "clickable": true,
+          "inferredAction": "Launches the floating overlay assistant"
+        },
+        {
+          "id": "hide_ghost_btn",
+          "type": "Button",
+          "text": "Hide Ghost Bubble",
+          "clickable": true,
+          "inferredAction": "Removes the overlay from the screen"
+        },
+        {
+          "id": "auto_setup_btn",
+          "type": "Button",
+          "text": "Start Auto Setup Override",
+          "clickable": true,
+          "inferredAction": "Regrants all permissions and fixes features"
+        }
+      ],
+      "tools_screen_deep_app_dna": [
+        {
+          "id": "add_app_to_profile_btn",
+          "type": "Button",
+          "text": "Add App to Profile",
+          "clickable": true,
+          "inferredAction": "Opens app picker modal to select an installed app for Deep DNA profiling/blueprint extraction"
+        },
+        {
+          "id": "rescan_btn",
+          "type": "Button",
+          "text": "RESCAN",
+          "clickable": true,
+          "inferredAction": "Re-profiles an already scanned app to update its blueprint"
+        }
+      ],
+      "tools_screen_app_picker_modal": [
+        {
+          "id": "app_item",
+          "type": "Button",
+          "text": "(App Name) BLUEPRINT →",
+          "clickable": true,
+          "inferredAction": "Tapping an app in the picker starts Deep DNA profiling for that app"
+        },
+        {
+          "id": "close_picker_btn",
+          "type": "Button",
+          "text": "✕",
+          "clickable": true,
+          "inferredAction": "Closes the app picker modal"
+        }
+      ],
+      "models_screen": [
+        {
+          "id": "toggle-use-gpu",
+          "type": "Switch",
+          "text": "GPU Delegate",
+          "clickable": true,
+          "inferredAction": "Enable/Disable GPU acceleration for local inference"
+        },
+        {
+          "id": "toggle-extended-thinking",
+          "type": "Switch",
+          "text": "Extended Thinking",
+          "clickable": true,
+          "inferredAction": "Enable/Disable Chain of Thought reasoning tags"
+        },
+        {
+          "id": "btn-server-kill",
+          "type": "Button",
+          "text": "Instant Kill",
+          "clickable": true,
+          "inferredAction": "Set server to Instant Kill on close"
+        },
+        {
+          "id": "btn-server-active",
+          "type": "Button",
+          "text": "24/7 Active",
+          "clickable": true,
+          "inferredAction": "Set server to always-on mode"
+        }
+      ],
+      "navigation_hints": [
+        {
+          "id": "hint_deep_dna",
+          "type": "Hint",
+          "text": "To reach Deep App DNA / Deep DNA Data: first tap 'Tools' tab at the bottom, then scroll down past Quick Tools section to find 'Deep App DNA' heading and 'Add App to Profile' button",
+          "clickable": false,
+          "inferredAction": "Navigation path: Bottom Tab 'Tools' → scroll down → Deep App DNA section"
+        },
+        {
+          "id": "hint_add_blueprint",
+          "type": "Hint",
+          "text": "To add a blueprint for an app: tap 'Tools' tab → scroll down to Deep App DNA → tap 'Add App to Profile' → select the app from the list",
+          "clickable": false,
+          "inferredAction": "Navigation path for adding blueprints"
+        }
+      ]
+    }
+  }
+}
